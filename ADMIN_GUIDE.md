@@ -13,7 +13,7 @@ The admin page only accepts **fine-grained** personal access tokens, and only on
 5. **Repository access**: **Only select repositories** → choose `abe_website`
 6. **Permissions → Repository permissions → Contents: Read and write**. Leave everything else at "No access". (GitHub adds Metadata: read automatically.)
 7. Generate the token and copy it. It starts with `github_pat_`.
-8. Open the admin page, paste the token, click **Save Token**. The page checks that the token has write access to `ammcavoy/abe_website` and to nothing else, then shows "✓ Connected".
+8. Open the admin page, paste the token, click **Save Token**. The page checks that the token has write access to `ammcavoy/abe_website`, then shows "✓ Connected". (It cannot verify that the token reaches no other repository; GitHub doesn't expose that. The admin refuses to send requests to any other repository regardless.)
 
 The token is stored in your browser's localStorage only. Revoke it at any time at https://github.com/settings/personal-access-tokens.
 
@@ -52,7 +52,6 @@ The form posts JSON with these fields: `firstName`, `lastName`, `name`, `email`,
 
 - *"Only fine-grained tokens are accepted"*: you pasted a classic token. Create a fine-grained one as above.
 - *"Token does not have write access"*: the token's Contents permission is read-only, or it was created for a different repository.
-- *"Token must be restricted to … only"*: the token was granted more than one repository. Create a new one with only `abe_website` selected.
 - *"Blocked request outside the configured repository"*: something tried to write to another repo. The admin refuses this by design.
 - Saves that fail partway through leave the repo untouched (everything goes into a single commit). Refresh and try again.
 - Changes take a few minutes to appear; the browser may also cache JSON for up to 10 minutes.

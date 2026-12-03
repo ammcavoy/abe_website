@@ -81,7 +81,7 @@ async function loadSiteConfig() {
 
 // Validate and save a GitHub token.
 // Only fine-grained tokens are accepted, and they must have write (push)
-// access to the pinned repository and to no other repository.
+// access to the pinned repository.
 async function saveToken() {
     const token = document.getElementById('github-token').value.trim();
     const repoName = `${githubConfig.owner}/${githubConfig.repo}`;
@@ -114,23 +114,11 @@ async function saveToken() {
             throw new Error(`Token does not have write access to ${repoName}. Grant Contents: Read and write.`);
         }
 
-        // 2. The token must not be able to reach any other repository.
-        //    For a fine-grained token, /user/repos lists only the repositories
-        //    the token was granted.
-        const listResponse = await fetch(`${GITHUB_API_ROOT}/user/repos?per_page=100&affiliation=owner,collaborator,organization_member`, {
-            headers: tokenHeaders(token)
-        });
-        if (listResponse.ok) {
-            const repos = await listResponse.json();
-            const others = repos
-                .map(r => r.full_name)
-                .filter(name => name.toLowerCase() !== repoName.toLowerCase());
-            if (others.length > 0) {
-                throw new Error(`Token must be restricted to ${repoName} only. It can also reach: ${others.slice(0, 3).join(', ')}${others.length > 3 ? ', …' : ''}`);
-            }
-        } else {
-            console.warn('Could not list token repositories; skipping the single-repo check', listResponse.status);
-        }
+        // There is deliberately no "can it reach other repos" check: GitHub's
+        // /user/repos listing describes the account, not the token (verified
+        // 2026-12-02 on website/; it rejected every valid token), so a client
+        // cannot tell. Writes outside the pinned repo are prevented by the URL
+        // guard in githubAPI() instead.
 
         githubToken = token;
         localStorage.setItem('github-token', token);
@@ -164,13 +152,11 @@ function loadGitHubConfig() {
 
 // GitHub API Helper
 
-// Returns true when the URL targets the pinned repository (or the token
-// validation endpoint). Everything else is refused before any request is made.
+// Returns true when the URL targets the pinned repository. Everything else
+// is refused before any request is made.
 function isAllowedGitHubUrl(url) {
     const repoBase = `${GITHUB_API_ROOT}/repos/${githubConfig.owner}/${githubConfig.repo}`;
-    if (url === repoBase || url.startsWith(`${repoBase}/`)) return true;
-    if (url === `${GITHUB_API_ROOT}/user/repos` || url.startsWith(`${GITHUB_API_ROOT}/user/repos?`)) return true;
-    return false;
+    return url === repoBase || url.startsWith(`${repoBase}/`);
 }
 
 async function githubAPI(endpoint, options = {}) {
