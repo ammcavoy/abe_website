@@ -333,18 +333,12 @@ function displayTabsList() {
         const item = document.createElement('div');
         item.className = 'tab-item';
 
-        const subtypesHtml = tab.subtypes && tab.subtypes.length > 0
-            ? `<div class="tab-subtypes">
-                ${tab.subtypes.map(st => `<span class="subtype-badge">${st.icon || ''} ${st.label}</span>`).join('')}
-               </div>`
-            : '<div class="tab-subtypes"><span style="color: #999;">No subtypes</span></div>';
-
         item.innerHTML = `
             <div class="tab-item-header">
                 <div>
                     <div class="tab-item-title">${tab.label} <small style="color: #999;">(${tab.id})</small></div>
                     <small style="color: ${tab.enabled ? 'green' : 'red'};">${tab.enabled ? 'Enabled' : 'Disabled'}</small>
-                    <small style="color: #999;"> · ${tab.itemType === 'artwork' ? 'Artwork' : 'Adventure'} items${tab.group ? ` · in “${tab.group}” menu` : ''}</small>
+                    ${tab.group ? `<small style="color: #999;"> · in “${tab.group}” menu</small>` : ''}
                 </div>
                 <div class="tab-item-actions">
                     ${tab.enabled ? `<button class="manage-items-btn" onclick="switchAdminTab('${tab.id}')">Manage pieces</button>` : ''}
@@ -352,7 +346,6 @@ function displayTabsList() {
                     <button class="delete-tab-btn" onclick="deleteTab(${index})">Delete</button>
                 </div>
             </div>
-            ${subtypesHtml}
         `;
 
         container.appendChild(item);
@@ -372,33 +365,12 @@ function editTab(index) {
     document.getElementById('tab-header-text').value = tab.headerText || '';
     document.getElementById('tab-enabled').checked = tab.enabled;
     document.getElementById('tab-group').value = tab.group || '';
-    document.getElementById('tab-item-type').value = tab.itemType === 'artwork' ? 'artwork' : 'adventure';
-    updateTabTypeFields();
-
-    // Clear and populate subtypes
-    const container = document.getElementById('subtypes-container');
-    container.innerHTML = '';
-
-    if (tab.subtypes && tab.subtypes.length > 0) {
-        tab.subtypes.forEach(subtype => {
-            addSubtypeField(subtype);
-        });
-    }
 
     // Cover artwork: list the tab's own items and preselect the current one
     populateCoverArtworkSelect(tab);
 
     // Scroll to form
     document.getElementById('tab-form').scrollIntoView({ behavior: 'smooth' });
-}
-
-// Show the subtype editor for adventure tabs and the cover selector for artwork tabs
-function updateTabTypeFields() {
-    const isArtwork = document.getElementById('tab-item-type').value === 'artwork';
-    const subtypesBlock = document.getElementById('tab-subtypes-block');
-    const coverBlock = document.getElementById('tab-cover-block');
-    if (subtypesBlock) subtypesBlock.style.display = isArtwork ? 'none' : 'block';
-    if (coverBlock) coverBlock.style.display = isArtwork ? 'block' : 'none';
 }
 
 // Fill the "Cover artwork" select from the tab's data file.
@@ -418,9 +390,9 @@ async function populateCoverArtworkSelect(tab) {
         const response = await fetch(tab.dataFile, { cache: 'no-store' });
         if (!response.ok) return;
         const data = await response.json();
-        const items = data.entries || data.adventures || data[tab.id] || [];
+        const items = data.entries || [];
         items.forEach(item => {
-            const image = item.image || item.coverPhoto;
+            const image = item.image;
             if (!image) return;
             const option = document.createElement('option');
             option.value = image;
@@ -459,41 +431,6 @@ async function deleteTab(index) {
     }
 }
 
-// Add a subtype field to the form
-function addSubtypeField(subtype = null) {
-    const container = document.getElementById('subtypes-container');
-
-    const field = document.createElement('div');
-    field.className = 'subtype-field';
-    field.innerHTML = `
-        <input type="text"
-               class="subtype-icon"
-               placeholder="Icon"
-               value="${subtype?.icon || ''}"
-               data-field="icon">
-        <input type="text"
-               class="subtype-id"
-               placeholder="Subtype ID (e.g., web-apps)"
-               value="${subtype?.id || ''}"
-               data-field="id"
-               required>
-        <input type="text"
-               class="subtype-label"
-               placeholder="Subtype Label (e.g., Web Apps)"
-               value="${subtype?.label || ''}"
-               data-field="label"
-               required>
-        <button type="button" class="remove-subtype-btn" onclick="removeSubtypeField(this)">Remove</button>
-    `;
-
-    container.appendChild(field);
-}
-
-// Remove a subtype field
-function removeSubtypeField(button) {
-    button.parentElement.remove();
-}
-
 // Cancel tab editing
 function cancelTabEdit() {
     editingTabIndex = -1;
@@ -502,31 +439,23 @@ function cancelTabEdit() {
     document.getElementById('tab-id').disabled = false;
     document.getElementById('editing-tab-id').value = '';
     document.getElementById('tab-header-text').value = '';
-    document.getElementById('subtypes-container').innerHTML = '';
     document.getElementById('tab-group').value = '';
-    document.getElementById('tab-item-type').value = 'artwork';
     document.getElementById('tab-cover-photo').innerHTML = '<option value="">None</option>';
-    updateTabTypeFields();
 }
 
 // Handle tab form submission
 document.addEventListener('DOMContentLoaded', () => {
     const tabForm = document.getElementById('tab-form');
     if (tabForm) {
-        console.log('Tab form found, attaching submit handler');
         tabForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            console.log('Tab form submitted');
 
             const tabId = document.getElementById('tab-id').value.trim();
             const tabLabel = document.getElementById('tab-label').value.trim();
             const tabHeaderText = document.getElementById('tab-header-text').value.trim();
             const tabEnabled = document.getElementById('tab-enabled').checked;
             const tabGroup = document.getElementById('tab-group').value.trim();
-            const tabItemType = document.getElementById('tab-item-type').value === 'artwork' ? 'artwork' : 'adventure';
             const tabCoverPhoto = document.getElementById('tab-cover-photo').value || '';
-
-            console.log('Tab data:', { tabId, tabLabel, tabHeaderText, tabEnabled, tabGroup, tabItemType, tabCoverPhoto });
 
             // Validate tab ID format
             if (!/^[a-z0-9-]+$/.test(tabId)) {
@@ -534,42 +463,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Collect subtypes (adventure tabs only; artwork tabs have none)
-            const subtypes = [];
-            const subtypeFields = tabItemType === 'artwork' ? [] : document.querySelectorAll('.subtype-field');
-            subtypeFields.forEach(field => {
-                const icon = field.querySelector('[data-field="icon"]').value.trim();
-                const id = field.querySelector('[data-field="id"]').value.trim();
-                const label = field.querySelector('[data-field="label"]').value.trim();
-
-                if (id && label) {
-                    // Validate subtype ID
-                    if (!/^[a-z0-9-]+$/.test(id)) {
-                        alert(`Subtype ID "${id}" must contain only lowercase letters, numbers, and hyphens`);
-                        return;
-                    }
-                    subtypes.push({ id, label, icon });
-                }
-            });
-
             const existing = editingTabIndex >= 0 ? tabsConfig.tabs[editingTabIndex] : null;
             const tab = {
                 id: tabId,
                 label: tabLabel,
                 dataFile: existing?.dataFile || `${tabId}/${tabId}.json`,
                 enabled: tabEnabled,
-                headerText: tabHeaderText
+                itemType: 'artwork',
+                headerText: tabHeaderText,
+                coverPhoto: tabCoverPhoto
             };
             if (tabGroup) tab.group = tabGroup;
-            if (existing?.dataKey) tab.dataKey = existing.dataKey;
-
-            if (tabItemType === 'artwork') {
-                tab.itemType = 'artwork';
-                tab.coverPhoto = tabCoverPhoto;
-            } else if (subtypes.length > 0) {
-                // Only write the key when there is something in it
-                tab.subtypes = subtypes;
-            }
 
             try {
                 if (editingTabIndex >= 0) {

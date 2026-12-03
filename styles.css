@@ -214,51 +214,6 @@ h1, h2, h3 {
     font-weight: 500;
 }
 
-/* Subtype Navigation (adventure-style tabs) */
-.subtype-nav {
-    background-color: var(--white);
-    border-bottom: 1px solid var(--rule);
-    padding: 0.5rem 0;
-}
-
-.subtype-nav .container {
-    max-width: 100%;
-}
-
-.subtype-list {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding: 0;
-    margin: 0;
-}
-
-.subtype-list li {
-    white-space: nowrap;
-}
-
-.subtype-list a {
-    color: var(--muted);
-    text-decoration: none;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-    display: inline-block;
-}
-
-.subtype-list a:hover {
-    color: var(--ink);
-    background-color: var(--soft);
-}
-
-.subtype-list a.active {
-    background-color: var(--ink);
-    color: var(--white);
-}
-
 /* --------------------------------------------------------------------------
    Home
    -------------------------------------------------------------------------- */
@@ -409,7 +364,7 @@ h1, h2, h3 {
 /* --------------------------------------------------------------------------
    Content pages (series / tabs)
    -------------------------------------------------------------------------- */
-.adventures {
+.content-page {
     padding: 2.5rem 0 5rem;
     background-color: var(--white);
 }
@@ -453,7 +408,7 @@ h1, h2, h3 {
 
 /* Grid */
 .content-grid,
-.adventures-grid {
+.artwork-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 3rem 2rem;
@@ -461,8 +416,7 @@ h1, h2, h3 {
 }
 
 /* Card: flat, image + caption, no chrome */
-.content-card,
-.adventure-card {
+.artwork-card {
     background-color: transparent;
     border-radius: 0;
     overflow: hidden;
@@ -471,89 +425,36 @@ h1, h2, h3 {
     text-align: center;
 }
 
-.adventure-card img,
-.adventure-card .adventure-placeholder,
-.adventure-card .adventure-map-preview {
-    transition: opacity 0.25s ease;
-}
-
-.adventure-card:hover img {
+.artwork-card:hover img {
     opacity: 0.85;
 }
 
-.adventure-cover-photo {
+/* Thumbnails are cropped to squares for an even grid; the full piece shows in the detail view */
+.artwork-image,
+.artwork-placeholder {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     height: auto;
     object-fit: cover;
+    object-position: center;
     display: block;
     background-color: var(--soft);
 }
 
-/* Artwork thumbnails are cropped to squares for an even grid; the full piece shows in the detail view */
-.artwork-card .artwork-image {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center;
-    background-color: var(--soft);
-}
-
-.adventure-map,
-.adventure-map-preview {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background-color: var(--soft);
-}
-
-.adventure-placeholder {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background-color: var(--soft);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted);
-    font-size: 1rem;
-}
-
-.card-content,
-.adventure-card-content {
+.artwork-card-content {
     padding: 1rem 0.25rem 0;
 }
 
-.card-content h3,
-.adventure-card-title {
+.artwork-card-title {
     font-size: 1rem;
     font-weight: 500;
     color: var(--ink);
     margin-bottom: 0.2rem;
 }
 
-.adventure-date,
-.adventure-card-date,
 .artwork-details {
     color: var(--muted);
     font-size: 0.85rem;
-}
-
-.adventure-category-badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem;
-    margin-bottom: 0.5rem;
-}
-
-.adventure-category-badge {
-    display: inline-block;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
 }
 
 .artwork-sold-badge {
@@ -579,30 +480,7 @@ h1, h2, h3 {
     margin-left: 0;
 }
 
-.adventure-description {
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-}
-
-.adventure-stats {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9rem;
-    color: var(--muted);
-}
-
-.stat-item {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-}
-
 .loading-message,
-.no-adventures,
 .no-content,
 .error-message {
     grid-column: 1 / -1;
@@ -614,7 +492,7 @@ h1, h2, h3 {
 /* --------------------------------------------------------------------------
    Detail modal
    -------------------------------------------------------------------------- */
-.adventure-modal {
+.artwork-modal {
     display: none;
     position: fixed;
     top: 0;
@@ -626,7 +504,7 @@ h1, h2, h3 {
     overflow-y: auto;
 }
 
-.adventure-modal.active {
+.artwork-modal.active {
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -700,109 +578,6 @@ h1, h2, h3 {
     text-align: left;
 }
 
-.modal-map {
-    width: 100%;
-    height: 400px;
-    margin-bottom: 2rem;
-    overflow: hidden;
-    position: relative;
-}
-
-.modal-youtube {
-    margin: 2rem 0;
-}
-
-.modal-youtube h3 {
-    color: var(--ink);
-    margin-bottom: 1rem;
-}
-
-.modal-youtube a {
-    display: block;
-    position: relative;
-    overflow: hidden;
-}
-
-.youtube-thumbnail {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.youtube-play-button {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 68px;
-    height: 48px;
-    background-color: rgba(0, 0, 0, 0.75);
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-.youtube-play-button::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-40%, -50%);
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 10px 0 10px 20px;
-    border-color: transparent transparent transparent white;
-}
-
-.custom-gpx-marker {
-    background: none;
-    border: none;
-    font-size: 24px;
-    text-align: center;
-    line-height: 30px;
-}
-
-.map-download-footer {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(255, 255, 255, 0.95);
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    z-index: 1000;
-    font-size: 0.85rem;
-}
-
-.modal-photos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-.modal-photos h3 {
-    grid-column: 1 / -1;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-}
-
-.modal-photo {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.modal-photo:hover {
-    opacity: 0.85;
-}
-
 /* --------------------------------------------------------------------------
    Lightbox
    -------------------------------------------------------------------------- */
@@ -843,10 +618,7 @@ h1, h2, h3 {
     object-fit: contain;
 }
 
-.lightbox-close,
-.lightbox-prev,
-.lightbox-next,
-.lightbox-nav {
+.lightbox-close {
     position: fixed;
     background: none;
     border: none;
@@ -857,39 +629,13 @@ h1, h2, h3 {
     padding: 0.5rem 1rem;
 }
 
-.lightbox-close:hover,
-.lightbox-prev:hover,
-.lightbox-next:hover {
+.lightbox-close:hover {
     color: var(--white);
 }
 
 .lightbox-close {
     top: 1rem;
     right: 1.25rem;
-}
-
-.lightbox-prev,
-.lightbox-nav.prev {
-    top: 50%;
-    left: 1rem;
-    transform: translateY(-50%);
-}
-
-.lightbox-next,
-.lightbox-nav.next {
-    top: 50%;
-    right: 1rem;
-    transform: translateY(-50%);
-}
-
-.lightbox-counter {
-    position: fixed;
-    bottom: 1.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
 }
 
 /* --------------------------------------------------------------------------
@@ -1158,7 +904,7 @@ h1, h2, h3 {
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
     .content-grid,
-    .adventures-grid {
+    .artwork-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -1242,7 +988,7 @@ h1, h2, h3 {
         margin: 0 auto;
     }
 
-    .adventure-modal.active {
+    .artwork-modal.active {
         padding: 3.5rem 0.75rem 2rem;
     }
 
@@ -1272,7 +1018,7 @@ h1, h2, h3 {
 
 @media (max-width: 560px) {
     .content-grid,
-    .adventures-grid {
+    .artwork-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }

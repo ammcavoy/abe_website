@@ -27,7 +27,7 @@ Each series (Techno, Sailing, Portraits) is a tab. Open **Manage Portfolio**, th
 
 ## Managing tabs
 
-Under **Manage Portfolio → Edit settings** each tab has an Item Type (Artwork or Adventure), a Description (the artist statement shown above the grid; blank lines become paragraph breaks) and, for artwork tabs, a **Cover Artwork** chosen from that tab's existing pieces. Saving writes `tabs-config.json`.
+Under **Manage Portfolio → Edit settings** each tab has a Description (the artist statement shown above the grid; blank lines become paragraph breaks) and, for artwork tabs, a **Cover Artwork** chosen from that tab's existing pieces. Saving writes `tabs-config.json`.
 
 ## Home and About pages
 

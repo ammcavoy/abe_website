@@ -9,7 +9,7 @@ Static artist portfolio (Abe Weston, to become abeweston.com) on GitHub Pages. T
 - **Run `git pull` before editing.** The admin page pushes content commits straight to `main` on GitHub, so the local clone is usually behind.
 - Pushing to `main` deploys the live site. There's no CI or preview.
 - `site-config.json` pins the site name and the GitHub repo the admin may write to. The admin only accepts fine-grained tokens scoped to that repo and refuses to write `.js`/`.html`/`.css`, `site-config.json`, `CNAME` or `scripts/`.
-- Tabs with `"itemType": "artwork"` hold single-image pieces (`image`, `year`, `dimensions`, `medium`, `sold`, `price`); tabs without it use the original adventure shape. Keep both shapes compatible with `content-loader.js` (reader) and `content-manager.js` / `admin.js` (writers).
-- Framework code is duplicated in `../website` and `../maria_website`. Note any fix that should be ported there.
+- Every tab holds single-image artworks: `<tab>/<tab>.json` is `{"entries": [...]}` with `image`, `year`, `dimensions`, `medium`, `sold`, `price`, `description`. The framework's original "adventure" item type (categories, GPX maps, photo galleries, subtypes) was removed from this repo on 2026-12-02. `content-loader.js` reads; `content-manager.js` / `admin.js` write.
+- This site was forked from the framework in `../website` and `../maria_website` and has diverged (artwork-only). Fixes port by idea, not by diff.
 - To serve locally: `python3 -m http.server 8000` (`fetch` doesn't work from `file://`). The local admin page still writes to the real repo.
 - Never write GitHub tokens or personal contact info into files.

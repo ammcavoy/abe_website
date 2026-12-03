@@ -8,8 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <!-- Leaflet CSS for maps (adventure tabs only) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
     <header class="navbar">
@@ -23,7 +21,7 @@
     </header>
 
     <main>
-        <section class="adventures content-page">
+        <section class="content-page">
             <div class="container">
                 <div id="page-cover" class="page-cover" style="display: none;">
                     <!-- Tab cover artwork loaded from tabs-config.json -->
@@ -32,7 +30,7 @@
                 <p class="section-intro" id="page-header-text">
                     <!-- Header text loaded from tabs-config.json -->
                 </p>
-                <div id="content-grid" class="adventures-grid">
+                <div id="content-grid" class="artwork-grid">
                     <div class="loading-message">Loading...</div>
                 </div>
             </div>
@@ -53,13 +51,7 @@
         </div>
     </footer>
 
-    <!-- Leaflet JS for maps -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- Leaflet GPX Plugin -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
-    <!-- Navigation Script -->
     <script src="navigation.js"></script>
-    <!-- Generic Content Loader -->
     <script src="content-loader.js"></script>
 </body>
 </html>
